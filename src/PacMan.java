@@ -236,9 +236,16 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
 
 
     public void move (){
-        pacman.x += pacman.velocityX;
-        pacman.y += pacman.velocityY;
+    pacman.x += pacman.velocityX;
+    pacman.y += pacman.velocityY;
 
+    // TELEPORTE LATERAL
+    if (pacman.x < 0) {
+        pacman.x = boardWidth - pacman.width;
+    } else if (pacman.x + pacman.width > boardWidth) {
+        pacman.x = 0;
+    }
+    
         // check wall collision= checa colisao na parede
         for (Block wall : walls) {
             if (collision(pacman, wall)){
